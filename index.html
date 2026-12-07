@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>산청안전학교</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday public service — calm, trustworthy, local
+   IDEA   지리산 국립공원 탐방로 안내판: 자료 영역이 등산로의 이정표
+   PICTURE 겹겹의 지리산 능선과 곶감빛 해, 이정표가 선 탐방로
+   COLOUR 소나무 숲 녹색 바탕, 안개빛 보조, 산청 곶감 주황 강조
+   TYPE   Do Hyeon(안내판 글씨) + IBM Plex Sans KR
+   LAYOUT 상단 내비 → 능선 그림 위 제목·검색 → 긴급전화 띠 → 자료 영역 3개 → 푸터 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a15);--ink:light-dark(#13231c,#e6efe9);--pine:light-dark(#1d4a3a,#163a2d);--mist:light-dark(#eaf2ed,#16251f);--line:light-dark(#cfdcd4,#2a3d34);--mute:light-dark(#4b5f55,#a9bcb2);--gam:light-dark(#d8601b,#f08a45);--card:light-dark(#ffffff,#13221b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,"Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Do Hyeon","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+:focus-visible{outline:3px solid var(--gam);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--pine);color:#fff;padding:0 max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Do Hyeon",sans-serif;font-size:24px}
+.logo svg{flex:none}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:rgba(255,255,255,.12)}
+@media(max-width:600px){.nav{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}.nav a{flex:none;padding:8px 10px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="산청안전학교 처음으로">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="24" cy="10" r="6" fill="#f08a45"/><path d="M0 30 L11 13 L17 21 L22 15 L34 30Z" fill="#cfe6d7"/><path d="M0 34 L9 22 L16 30 L24 20 L34 34Z" fill="#8fc2a3"/></svg>
+      산청안전학교
+    </a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#own">산청교육지원청 자료</a>
+      <a href="#ext">타 기관 자료</a>
+      <a href="#call">상담·신고 전화</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;background:var(--pine);color:#fff;overflow:hidden}
+.hero svg.ridge{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;padding:clamp(48px,8vw,104px) max(5vw,16px) clamp(150px,20vw,230px)}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{max-width:34em;font-size:17px;margin:14px 0 22px;color:#e4f1e9}
+.find{display:flex;gap:8px;max-width:520px;background:#fff;border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.find input{flex:1;border:0;font:inherit;font-size:16px;padding:10px 12px;color:#13231c;background:transparent;min-height:44px}
+.find input:focus{outline:none}
+.find:focus-within{outline:3px solid var(--gam)}
+.find button{border:0;border-radius:8px;background:var(--gam);color:#fff;font:inherit;font-weight:700;padding:0 18px;min-height:44px;cursor:pointer}
+.posts{position:absolute;left:0;right:0;bottom:clamp(18px,3vw,34px);padding:0 max(5vw,16px)}
+.posts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.post{display:block;text-decoration:none;background:#f6efe2;color:#3a2a17;border-radius:6px;padding:10px 12px;border-bottom:4px solid #b0702f;font-family:"Do Hyeon",sans-serif;font-size:19px;line-height:1.2;box-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .2s}
+.post small{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;color:#6a5236;margin-top:2px}
+.post:hover{transform:translateY(-3px)}
+@media(max-width:600px){.post{font-size:17px;padding:8px 10px}.post small{display:none}}
+</style>
+<section class="hero" id="top">
+  <svg class="ridge" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a3a"/><stop offset="1" stop-color="#3f7a5f"/></linearGradient>
+      <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa587"/><stop offset="1" stop-color="#4f8a6c"/></linearGradient>
+      <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c7258"/><stop offset="1" stop-color="#2c5c46"/></linearGradient>
+      <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22503d"/><stop offset="1" stop-color="#173c2d"/></linearGradient>
+    </defs>
+    <rect width="1440" height="560" fill="url(#sky)"/>
+    <circle cx="1130" cy="150" r="64" fill="#f08a45"/>
+    <circle cx="1130" cy="150" r="96" fill="#f08a45" opacity=".14"/>
+    <path d="M0 330 C140 290 220 250 330 270 C420 285 470 220 560 210 C660 200 720 260 820 240 C930 218 990 160 1090 170 C1190 180 1260 250 1440 230 L1440 560 L0 560Z" fill="url(#r1)" opacity=".75"/>
+    <path d="M0 390 C120 360 200 330 300 345 C410 362 480 300 600 300 C700 300 760 352 880 340 C1000 328 1060 280 1170 290 C1280 300 1350 350 1440 340 L1440 560 L0 560Z" fill="url(#r2)"/>
+    <path d="M0 450 C160 420 260 410 380 425 C500 440 560 400 700 405 C840 410 900 450 1040 440 C1180 430 1300 400 1440 420 L1440 560 L0 560Z" fill="url(#r3)"/>
+    <path d="M1240 560 C1150 520 1080 500 980 470 C900 446 860 420 780 412" fill="none" stroke="#f6efe2" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
+    <g fill="#0f2c20"><path d="M1290 470 l18 -50 l18 50z"/><path d="M1320 480 l22 -62 l22 62z"/><path d="M80 500 l20 -56 l20 56z"/><path d="M110 505 l16 -44 l16 44z"/></g>
+  </svg>
+  <div class="in wrap">
+    <h1>산청안전학교</h1>
+    <p>산청 관내 학생과 교직원이 함께 쓰는 학교안전 교육자료 모음입니다. 인성, 학교폭력 예방, 생명존중, 생활안전 자료와 상담·신고 창구를 한곳에 모았습니다.</p>
+    <form class="find" id="findForm" role="search">
+      <input id="q" type="search" placeholder="자료 검색 (예: 생명존중, 학교폭력, 디지털성범죄)" aria-label="자료 검색">
+      <button type="submit">찾기</button>
+    </form>
+  </div>
+  <div class="posts">
+    <div class="wrap">
+      <a class="post" href="#own">산청교육지원청 자료<small>영역별 교육자료</small></a>
+      <a class="post" href="#ext">타 기관 자료<small>공공기관 누리집</small></a>
+      <a class="post" href="#call">상담·신고 전화<small>도움이 필요할 때</small></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.call{background:var(--mist)}
+.call h2{font-size:28px;margin-bottom:16px}
+.tels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.tel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;text-decoration:none}
+.tel b{grid-row:span 2;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:clamp(36px,4vw,44px);color:var(--gam);white-space:nowrap;line-height:1}
+.tel span{font-weight:700}
+.tel em{font-style:normal;color:var(--mute);font-size:14px}
+.callnote{margin:12px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<section class="band call" id="call">
+  <div class="wrap">
+    <h2>지금 도움이 필요하다면</h2>
+    <div class="tels">
+      <a class="tel" href="tel:109"><b>109</b><span>자살예방 상담전화</span><em>24시간 상담</em></a>
+      <a class="tel" href="tel:1388"><b>1388</b><span>청소년상담 1388</span><em>휴대전화는 지역번호+1388, 문자·카카오톡 가능</em></a>
+      <a class="tel" href="tel:117"><b>117</b><span>학교폭력 신고</span><em>학교폭력 피해·목격 신고</em></a>
+      <a class="tel" href="tel:112"><b>112</b><span>아동학대·긴급 신고</span><em>위급하거나 학대가 의심될 때</em></a>
+    </div>
+    <p class="callnote">전화 연결이 안 되면 번호를 직접 눌러 주세요. 학교 안에서는 위(Wee)클래스, 교육지원청에서는 위(Wee)센터 상담을 받을 수 있습니다.</p>
+  </div>
+</section>
+
+<style>
+.sec h2{font-size:clamp(30px,3.6vw,40px)}
+.sec .lead{color:var(--mute);margin:8px 0 20px;max-width:46em}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cat{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.cat h3{font-size:21px}
+.cat p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;border-radius:99px;padding:2px 10px;margin-top:8px;background:var(--mist);color:var(--mute)}
+.pill.on{background:var(--gam);color:#fff}
+a.cat{display:block;text-decoration:none;transition:border-color .2s}
+a.cat:hover{border-color:var(--gam)}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feature{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.feature .say{background:var(--pine);color:#fff;padding:24px}
+.feature .say h3{font-size:clamp(26px,3vw,34px)}
+.feature .say .rule{margin:14px 0 0;background:#f6efe2;color:#3a2a17;border-radius:8px;padding:14px 16px;font-weight:700;font-size:17px}
+.feature .say .rule small{display:block;font-weight:400;font-size:13px;color:#6a5236;margin-bottom:4px}
+.copy{margin-top:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:8px;font:inherit;font-size:14px;padding:8px 14px;min-height:44px;cursor:pointer}
+.feature .why{padding:22px 24px;background:var(--card)}
+.feature .why ul{margin:0;padding-left:1.1em}
+.feature .why li{margin-bottom:10px}
+.meter{margin:6px 0 14px}
+.meter div{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
+.meter i{display:block;height:14px;border-radius:3px;background:var(--gam)}
+.meter i.base{background:var(--line)}
+.meter b{white-space:nowrap}
+.src{font-size:13px;color:var(--mute)}
+@media(max-width:720px){.feature{grid-template-columns:1fr}}
+</style>
+<section class="band sec" id="own">
+  <div class="wrap">
+    <h2>산청교육지원청 자료</h2>
+    <p class="lead">영역별 학교안전 교육자료입니다. 누르면 자료가 있는 곳이 새 창으로 열립니다.</p>
+    <div class="cats" id="cats"></div>
+
+  </div>
+</section>
+
+<style>
+.ext{background:var(--mist)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;font:inherit;font-size:14px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lk{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;transition:border-color .2s}
+.lk:hover{border-color:var(--gam)}
+.lk .tag{font-size:13px;color:var(--gam);font-weight:700}
+.lk h3{font-size:21px}
+.lk p{margin:0;font-size:15px;color:var(--mute);flex:1}
+.lk .url{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.empty{display:none;padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
+@media(max-width:900px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.links{grid-template-columns:1fr}}
+</style>
+<section class="band sec ext" id="ext">
+  <div class="wrap">
+    <h2>타 기관 자료</h2>
+    <p class="lead">공공기관이 운영하는 교육자료 누리집입니다. 누르면 해당 기관 누리집이 새 창으로 열립니다.</p>
+    <div class="chips" id="chips"></div>
+    <div class="links" id="links"></div>
+    <p class="empty" id="empty">검색어와 맞는 자료가 없습니다. 다른 낱말로 찾아보세요.</p>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--pine);color:#d9e8df;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.foot b{color:#fff;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:20px}
+.foot p{margin:4px 0 0}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <div>
+      <b>산청안전학교</b>
+      <p>산청안전학교는 경상남도산청교육지원청 학교안전 교육자료 모음 웹페이지입니다.</p>
+    </div>
+    <div>
+      <p>경상남도산청교육지원청</p>
+      <p>(52218) 경남 산청군 산청읍 친환경로 2720번길 10</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const cats=[
+  {t:'인성교육',d:'초·중·고 인성교육 수업자료',k:'인성',u:'https://kr1-link.drive.worksmobile.com/shared-link/web/pubDLink/S6IURUChMSwLqqB2jvyfnA.ErO69_7LzxM9ciQny-sb-X-9JICNwgmABI9oZ_CX864FOuzwfOsGyICbaZdY-u5Y_V8gI8W9P0EKv3DA50hl5Q?resourceKey=QDEwMDEwMDAwMDMyMTI3MjJ8MzQ3MjYwODY0ODc3MDQ4MDEzN3xEfDA'},
+  {t:'디지털성범죄 예방',d:'딥페이크·불법촬영 예방 수업자료',k:'디지털성범죄 딥페이크 성교육',u:'https://sites.google.com/view/siheung-safeschool/%EC%8B%9C%ED%9D%A5%EA%B5%90%EC%9C%A1%EC%A7%80%EC%9B%90%EC%B2%AD-%EC%9E%90%EB%A3%8C/%EB%94%94%EC%A7%80%ED%84%B8%EC%84%B1%EB%B2%94%EC%A3%84%EC%98%88%EB%B0%A9%EA%B5%90%EC%9C%A1%EC%9E%90%EB%A3%8C?authuser=0',by:'시흥교육지원청 자료 바로가기'},
+  {t:'성폭력 예방',d:'동의와 경계, 사례중심 예방교육',k:'성폭력 성교육 동의',u:'https://sites.google.com/gne.go.kr/schooling/gender/%EC%84%B1%ED%8F%AD%EB%A0%A5-%EC%98%88%EB%B0%A9?authuser=0'},
+  {t:'양성평등',d:'성 고정관념, 성평등 수업자료',k:'양성평등 성평등',u:'https://sites.google.com/gne.go.kr/schooling/gender?authuser=0'},
+  {t:'학교폭력 예방',d:'언어·사이버폭력 예방 수업자료',k:'학교폭력 학폭 사이버폭력 언어폭력',u:'https://sites.google.com/gne.go.kr/schooling/nve?authuser=0'},
+  {t:'생명존중',d:'마음건강, 생명존중(동물학대 예방 포함)',k:'생명존중 자살예방 마음건강 동물학대',u:'https://sites.google.com/view/siheung-safeschool/%EC%8B%9C%ED%9D%A5%EA%B5%90%EC%9C%A1%EC%A7%80%EC%9B%90%EC%B2%AD-%EC%9E%90%EB%A3%8C/%EC%83%9D%EB%AA%85%EC%A1%B4%EC%A4%91%EA%B5%90%EC%9C%A1%EC%9E%90%EB%A3%8C?authuser=0',by:'시흥교육지원청 자료 바로가기'},
+  {t:'생활안전',d:'등하굣길·생활 안전교육 자료',k:'생활안전 통학 안전교육',u:'https://www.schoolsafe24.or.kr/front/rpstr/rpstrList.do?menuSn=185&upperMenuSn=148&menuSn=181&upperMenuSn=148'}
+];
+const links=[
+  {c:'디지털성범죄',t:'디클',o:'한국양성평등교육진흥원',d:'초·중·고 학생 눈높이에 맞춘 디지털 성범죄 예방교육 공간. 온라인 그루밍, 불법촬영, 딥페이크 예방과 대응.',u:'https://dicle.kigepe.or.kr/kigepe/intro.do'},
+  {c:'생명존중',t:'학생정신건강지원센터',o:'학생정신건강지원센터',d:'초등 저학년·고학년, 중고등학생용 마음건강 카드뉴스와 정신건강 자료.',u:'https://smhrc.kr'},
+  {c:'생명존중',t:'한국생명존중희망재단',o:'한국생명존중희망재단',d:'생명지킴이 교육 등 자살예방 교육과정 안내.',u:'https://www.kfsp.or.kr/web'},
+  {c:'상담',t:'청소년상담 1388',o:'성평등가족부',d:'9~24세 청소년과 보호자를 위한 24시간 무료 상담. 웹채팅과 게시판 상담.',u:'https://www.1388.go.kr'},
+  {c:'아동학대',t:'아동권리보장원',o:'보건복지부 산하',d:'아동학대 예방과 신고 방법, 긍정 양육 자료.',u:'https://www.ncrc.or.kr'},
+  {c:'아동학대',t:'경남교육청 아동학대 예방·지원',o:'경상남도교육청 교육인권경영센터',d:'아동학대 개념, 경상남도교육청 아동학대예방 가이드, 관련 법령.',u:'https://www.gne.go.kr/edu-humanrights/commonsense/abuse/abuse03.jsp'},
+  {c:'생활안전',t:'학교안전지원시스템',o:'교육부·학교안전공제중앙회',d:'학교 안전교육 계획 수립, 실적 보고, 안전교육 자료 내려받기.',u:'https://www.schoolsafe24.or.kr'},
+  {c:'생활안전',t:'안전신문고',o:'안전신문고',d:'통학로 위험 요소, 안전 인증 없는 제품 등을 발견하면 신고.',u:'https://www.safetyreport.go.kr'},
+  {c:'기관',t:'경상남도교육청',o:'경상남도교육청',d:'경남 교육 행정·교육 정보와 공지사항.',u:'https://www.gne.go.kr'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+$('cats').innerHTML=cats.map(c=>c.u?`<a class="cat go" href="${esc(c.u)}" target="_blank" rel="noopener" data-k="${esc(c.t+' '+c.k+' '+c.d)}"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><span class="pill on">${esc(c.by||'자료 바로가기')}</span></a>`:`<div class="cat" data-k="${esc(c.t+' '+c.k+' '+c.d)}"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><span class="pill${c.on?' on':''}">${c.on?'자료 1건':'자료 등록 예정'}</span></div>`).join('');
+const groups=['전체',...new Set(links.map(l=>l.c))];
+let cur='전체',q='';
+$('chips').innerHTML=groups.map(g=>`<button class="chip" type="button" aria-pressed="${g==='전체'}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+const drawLinks=()=>{
+  const list=links.filter(l=>(cur==='전체'||l.c===cur)&&(!q||(l.c+l.t+l.o+l.d).toLowerCase().includes(q)));
+  $('links').innerHTML=list.map(l=>`<a class="lk" href="${esc(l.u)}" target="_blank" rel="noopener"><span class="tag">${esc(l.c)}</span><h3>${esc(l.t)}</h3><p>${esc(l.d)}</p><span class="url">${esc(l.o)} · ${esc(l.u.replace(/^https?:\/\//,''))}</span></a>`).join('');
+  $('empty').style.display=list.length?'none':'block';
+};
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  cur=b.dataset.g;
+  for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c===b);
+  drawLinks();
+});
+const filterOwn=()=>{
+  for(const el of document.querySelectorAll('#cats .cat')){
+    el.style.display=!q||el.dataset.k.toLowerCase().includes(q)?'':'none';
+  }
+};
+const run=()=>{
+  q=$('q').value.trim().toLowerCase();
+  drawLinks();filterOwn();
+};
+$('q').addEventListener('input',run);
+$('findForm').addEventListener('submit',e=>{
+  e.preventDefault();run();
+  const first=[...document.querySelectorAll('#cats .cat,.lk')].find(el=>el.style.display!=='none');
+  (first||$('ext')).scrollIntoView({behavior:'smooth',block:'center'});
+});
+drawLinks();
+}
+</script>
+</body>
+</html>
